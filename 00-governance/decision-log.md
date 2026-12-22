@@ -89,3 +89,17 @@ Append-only. Each row was answered explicitly by Camilo. Changing a decision = n
 | DEC-049 | Client-reported views (OQ-007) | The contract gets an **additive** endpoint for batched client-reported views (`entity_type`, `entity_id`, `viewed_at`; no content), queued offline like other ops; server-observed `GET`s are logged too. Feeds REQ-F-LOG-01 "view" events and REQ-F-ADM-06 "items visited". Contract change in plan F step F0.8. |
 | DEC-050 | Media status through sync (OQ-008) | `media_asset` is added to `SyncEntityType` (additive inside v1, ADR-003 §4), so pull delivers a media asset's status and rejection code (ADR-007 §2, REQ-F-SYNC-10); `media_get_asset` stays for on-demand checks. Contract change in plan F step F0.8. |
 | DEC-051 | Current session on password change (OQ-017) | The access token gets one more claim, `sid`: the `jti` of the first refresh token of its session (the refresh family), kept across rotations. `identity_change_password` revokes every refresh family of the user except `sid`'s, so the current device stays signed in (REQ-F-ACC-03, ADR-004 §3). No contract change. Amends ADR-004 §1 "minimal claims" to `sub`, `exp`, `iat`, `jti`, `sid`; still no couple or role claim (ADR-005). |
+
+## 2026-12-22 — Plan F, phase F3 (cards)
+
+| ID | Topic | Decision |
+|----|-------|----------|
+| DEC-052 | `publish_at` in the past (OQ-018) | Allowed on create and on edit: the same use case publishes the card at once through the publish code path. The change is recorded in the same transaction; the push is enqueued from F8 on. Covers "send now" and offline cards replayed late (REQ-F-CARD-06). |
+| DEC-053 | Reading due cards across couples | Minimal exception to ADR-005 §3: one query in `cards/infrastructure` finds the due cards of every couple and returns **only** `(couple_id, card_id)`. It is allowlisted by exact file name in the architecture test for unscoped access. Each card is then published through the couple-scoped repository. |
+| DEC-054 | Card view events | `cards_get_card` records one `card.viewed`; `cards_list_today` records one per card shown; `cards_list_mine` and `cards_get_pending_count` record none. Interprets DEC-049 for server-observed `GET`s. |
+| DEC-055 | `version` when a card is published | Every transaction that changes the row adds 1 to `version`, publishing included. A card created with a past date is published at version 1; a card edited with a past date goes up by 1 once. |
+| DEC-056 | Today screen with no published card | `cards_list_today` answers `{"mode": "random_past", "cards": []}` when the couple has no published card yet (REQ-F-CARD-02). No contract change. |
+| DEC-057 | Repeated `DELETE` of an own deleted card | 204 with no effect: no change recorded, no `version` bump, no audit event. |
+| DEC-058 | Order of cards | Today carousel: `published_at`, then `id`, oldest first. My cards: `publish_at`, then `id`, descending, scheduled and published cards together. |
+| DEC-059 | Repeated `PUT` on an own published card | Same `body` and same `publish_at`: 200 with the current card and no effect, so a retry of "send now" is safe. Any difference: 409 `card_already_published`. Refines ADR-005 §4. |
+| DEC-060 | Card text | Stored exactly as typed, never trimmed. Text made only of whitespace is a 400 `too_short` on `/body`. |

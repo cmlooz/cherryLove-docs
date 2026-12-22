@@ -20,7 +20,6 @@ None.
 | OQ-002 | Staff accounts can archive couples and see metadata (REQ-F-ADM-*), but no frozen requirement asks for a second factor on staff login (raised by ADR-004 §5). | Add TOTP 2FA for staff in v1 as a new REQ ID. Staff are few, the admin is the most privileged surface, and Django has mature TOTP support. |
 | OQ-005 | REQ-F-ADM-03 offers an export before the 90-day purge, but REQ-F-AUTH-09 forbids login for an archived couple and DEC-015 forbids staff from seeing content. Who receives the export, how, and in what format? (raised by IMPL-API-001 F9.6) | On archive, a job builds a ZIP per couple (JSON of the couple's content, decrypted with the DEK, plus media originals) and emails each partner a single-use download link valid 7 days. An admin action "resend export link" issues a new link without ever showing content to staff. |
 | OQ-010 | Yearly reminders (REQ-F-NOTIF-02, DEC-036) for a relationship start or birth date on 29 February have no date in non-leap years. (raised by IMPL-API-001 F8.9) | Send on 28 February in non-leap years. |
-| OQ-018 | REQ-F-CARD-06 schedules cards by `publish_at`, but nothing says what happens when a card is created or edited with a `publish_at` already in the past ("send now", or an offline card replayed late). (raised by IMPL-API-001 F3.3) | Allow it: the same use case publishes the card at once through the publish code path (change recorded, push enqueued from F8). Alternative: reject with 400, simpler but it penalizes offline writes. |
 | OQ-019 | ADR-006 §4 sends a pull `{op: delete, id}` for anything that exists but is invisible to the actor. For a partner's `only_me` note (or scheduled card) that was **never** visible to them, that bare delete reveals an ID they never had — and when it was written — against ADR-005 §4 / DEC-014 ("the partner must not learn it exists"). (raised by IMPL-API-001 F7.4) | Amend ADR-006 §4: add `ever_visible_to_partner` to `sync_entity_index`; an invisible entity that was never visible to the partner is skipped, one that was visible before is sent as `delete`. Alternative: keep §4 and accept the existence/timing leak. |
 
 ## Resolved open questions
@@ -41,6 +40,7 @@ None.
 | OQ-015 | DEC-045 | On 410 `cursor_expired`, entities and cursor are wiped; the outbox is kept and replayed after the full resync (interpretation of ADR-006 §4, REQ-F-SYNC-02) (raised as OQ-H2-5 by IMPL-CORE-001, 2026-11-13). |
 | OQ-016 | DEC-046 | Plan F adds an additive `FieldErrorCode` enum to the contract (F0.8); core checks `validation.<code>` in es and en (raised as OQ-H2-6 by IMPL-CORE-001, 2026-11-13). |
 | OQ-017 | DEC-051 | `sid` claim (refresh family id) in the access token; password change keeps that family and revokes the rest (2026-11-25). |
+| OQ-018 | DEC-052 | A `publish_at` in the past is allowed on create and on edit; the card is published at once through the publish code path (2026-12-21). |
 
 ## Resolved v0 questions
 
