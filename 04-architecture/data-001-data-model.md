@@ -148,10 +148,12 @@ Published read-only (REQ-F-CARD-07): enforced by the domain; a trigger additiona
 ### `memories_place`
 `name text`, `latitude numeric(9,6) CHECK BETWEEN -90 AND 90`, `longitude numeric(9,6) CHECK BETWEEN -180 AND 180`,
 `description_enc bytea null`. `UNIQUE (couple_id, id)` (FK target). Index `(couple_id) WHERE deleted_at IS NULL`.
+List index `(couple_id, id) WHERE deleted_at IS NULL` (DEC-078).
 
 ### `memories_song`
 | Column | Type | Constraint |
 |--------|------|------------|
+| `title` | text | not null, not encrypted (DEC-078) |
 | `source_type` | text | `CHECK IN ('upload','audio_url','spotify','youtube')` |
 | `media_id` | uuid | required iff `upload` |
 | `url` | text | required iff `audio_url`; `https://` only |
@@ -159,6 +161,7 @@ Published read-only (REQ-F-CARD-07): enforced by the domain; a trigger additiona
 | `note_enc` | bytea | null — the personal note (REQ-F-SONG-02, the "description" of REQ-F-SONG-06) |
 
 One `CHECK` per source type makes illegal combinations unrepresentable. `UNIQUE (couple_id, id)`.
+List index `(couple_id, id) WHERE deleted_at IS NULL` (DEC-078).
 
 ### `memories_memory`
 | Column | Type | Constraint |
@@ -177,7 +180,7 @@ the same column. REQ-F-PLACE-05: soft-deleting a place clears `place_id` in the 
 the hard purge. `SET NULL (column)` with a column list needs PostgreSQL ≥ 15 (pinned in ADR-016).
 
 Indexes: `(couple_id, memory_date, id)` gallery order (REQ-F-MEM-01, REQ-N-PERF-03); `(couple_id, song_id)`;
-`(couple_id, place_id)`; `(couple_id, author_id, updated_at)` management list.
+`(couple_id, place_id)`. No separate management-list index (DEC-078).
 
 ### `diary_note`
 `body_enc bytea not null`, `visibility text CHECK IN ('shared','only_me') default 'shared'` (DEC-014).
@@ -197,7 +200,7 @@ timeline (REQ-F-HOME-02); `(user_id, item_type, created_at)` favorites filter (R
 
 | Table | Key columns | Constraints / indexes | ADR |
 |-------|-------------|-----------------------|-----|
-| `media_asset` | `id`, `couple_id`, `owner_id`, `kind`, `status`, `declared_content_type`, `declared_size`, `stored_bytes`, `variants jsonb`, `rejection_code` | `kind IN ('photo','video','audio','avatar')`; `status IN ('pending','ready','rejected','deleted')`; index `(couple_id, status)` | 007 |
+| `media_asset` | `id`, `couple_id`, `owner_id`, `kind`, `status`, `declared_content_type`, `declared_size`, `stored_bytes`, `variants jsonb`, `rejection_code`, `created_at`, `updated_at`, `completed_at`, `ready_at`, `attached_at` (DEC-078) | `kind IN ('photo','video','audio','avatar')`; `status IN ('pending','ready','rejected','deleted')`; index `(couple_id, status)`; `completed_at`, `ready_at`, `attached_at` null until the event happens (DEC-078) | 007 |
 | `media_storage` | `couple_id` PK/FK, `used_bytes`, `reserved_bytes`, `limit_bytes null` (override) | `CHECK (used_bytes >= 0 AND reserved_bytes >= 0)` | 007 §4 |
 | `notifications_device` | `id`, `user_id` FK, `channel`, `token_hash`, `subscription jsonb`, `last_seen_at` | `channel IN ('expo','webpush')`; unique `(channel, token_hash)` | 013 §4 |
 | `notifications_preference` | `user_id` FK, `type`, `enabled` | PK `(user_id, type)`; no row = enabled (default on, ADR-013 §5) | 013 §5 |
