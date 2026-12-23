@@ -5,6 +5,10 @@ approved_by: Camilo
 approved_at: 2026-11-11
 ---
 
+> **Note (DEC-077, 2026-12-23):** deleting a song unlinks it from the memories of both partners. Each memory
+> touched adds 1 to `version` and records a change. This is an exception to the rule that only the author writes
+> a record.
+
 # ADR-006 — Offline sync model
 
 Implements: REQ-F-SYNC-01…10, REQ-F-CARD-08, REQ-F-FAV-04, REQ-F-NOTE-02, REQ-N-PERF-02, DEC-014, DEC-024.

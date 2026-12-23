@@ -9,6 +9,16 @@ amends: ADR-001 §1 (adds module `media`)
 > **Note (DEC-037, 2026-11-12):** MinIO is no longer maintained. Read "MinIO" below as "the local
 > S3-compatible server chosen by the plan F spike"; every rule in this ADR is unchanged.
 
+> **Note (DEC-065, DEC-068, DEC-069, 2026-12-23):**
+> - DEC-065, refines §4: a reservation expires 1 h after the last presigned POST was issued, only if `complete`
+>   never arrived. The row is removed and the same `media_id` can start again.
+> - DEC-068, refines §3 and the limits in Context: the avatar limit is 20 MB, same as a photo. The rejection
+>   codes are a closed list:
+>   `type_mismatch`, `undecodable`, `size_mismatch`, `object_missing`, `too_many_pixels`. `ffprobe` and `ffmpeg`
+>   get 60 s; going over it is `undecodable` with no retry.
+> - DEC-069, refines §4: when validation cannot finish because of a failure of ours, a new validation is enqueued
+>   once a day from 24 h after `completed_at`. On day 7 the file is deleted and the quota released.
+
 # ADR-007 — Media storage
 
 Implements: DEC-009, DEC-010, DEC-020, REQ-N-SEC-06, REQ-N-PERF-05, REQ-F-MEM-08/09/10, REQ-F-SONG-05,
