@@ -83,7 +83,7 @@ Each later phase starts with the same re-check (5 minutes, no commit unless a pa
 
 | Rule | Source |
 |------|--------|
-| 1 PR per phase, branch `phase/<n>-<slug>`, rebase merge; Camilo approves and merges | DEC-023, ADR-015 §2 |
+| 1 PR per phase, branch `phase/<n>-<slug>`, rebase merge; Camilo approves and merges. Exception: F4 ships in two PRs (§8) | DEC-023, DEC-064, ADR-015 §2 |
 | 1 commit per step, Conventional Commits, body cites REQ/DEC/ADR IDs | DEC-023, REQ-N-QA-06 |
 | ≥ 1 new or changed test per step, marked `@pytest.mark.req("REQ-…")` | DEC-023, ADR-014 §6 |
 | ≥ 1 phase integration test against real PostgreSQL/Redis/S3 (never SQLite) | ADR-014 §1 |
@@ -295,6 +295,11 @@ media, one song and one place; songs and places work as first-class entities.
 REQ-F-ADM-05 (defaults), REQ-F-SYNC-07, REQ-N-SEC-06, REQ-N-PERF-05, REQ-N-LEG-01. DEC-009, DEC-010, DEC-012, DEC-020;
 ADR-007, ADR-009 §4, DATA-001 §4–5.
 
+**Two PRs** (DEC-064, exception to DEC-023):
+
+- First PR: F4.1…F4.8, F4.13, the media rows of F4.14 and the media half of the phase test.
+- Second PR: F4.9…F4.12, the rest of F4.14 and the rest of the phase test.
+
 | ID | Commit | Test (proves) | IDs |
 |----|--------|---------------|-----|
 | F4.1 | `feat(media): add object storage port with S3 adapter` | F0.1 acceptance cases become the adapter's integration tests (`boto3` enters): presigned POST 15 min with size and type pinned; signed GET 10 min; keys `quarantine/{couple}/{media}` and `media/{couple}/{media}/{variant}` | ADR-007 §2/§5/§7 |
@@ -304,17 +309,21 @@ ADR-007, ADR-009 §4, DATA-001 §4–5.
 | F4.5 | `feat(media): add photo and avatar validation with Pillow` | Worker: real decode; declared type must match; EXIF (GPS) stripped; `thumb_400`, `display_1600`, `avatar_256` WebP; `Cache-Control: private, max-age=31536000, immutable`; quota moves reserved → used; a renamed text file → `rejected`, object deleted, reservation released (`Pillow` enters) | REQ-N-SEC-06, REQ-N-PERF-05, ADR-007 §3, ADR-011 §3 |
 | F4.6 | `feat(media): add video and audio validation with ffprobe` | Worker image adds Debian `ffmpeg`; MP4/MOV/MP3/M4A probed; `poster_800.webp`; fake container rejected | ADR-007 §3/§8 |
 | F4.7 | `feat(media): add signed URL batch and asset status endpoints` | `media_create_signed_urls` for N IDs in a fixed query count; other couple's IDs → not returned; `media_get_asset` shows status and rejection code; status change reaches the device per OQ-008 | ADR-007 §5, REQ-N-PERF-02, REQ-F-SYNC-10 |
-| F4.8 | `feat(media): add attach, detach, orphan cleanup and stale reservations` | `media/application/public.py` exposes `attach(media_id, owner)` / `detach(media_id)`, called by `memories` and `identity` inside their transaction; detach on entity delete or media replacement enqueues object deletion and lowers `used_bytes`; use cases (scheduled in F8): reservation older than 1 h released, asset never attached 24 h after `ready` deleted | ADR-007 §1/§4 |
+| F4.8 | `feat(media): add attach, detach, orphan cleanup and stale reservations` | `media/application/public.py` exposes `attach(media_id, owner)` / `detach(media_id)`, called by `memories` and `identity` inside their transaction; detach on entity delete or media replacement enqueues object deletion and lowers `used_bytes` for a `ready` file (DEC-066); use cases (scheduled in F8): reservation released after 1 h only if `complete` never arrived (DEC-065), asset never attached 24 h after `ready` deleted | ADR-007 §1/§4 |
 | F4.9 | `feat(memories): add places` | Upsert/delete/list (memory counts)/get; `description_enc`; coordinate checks; deleting a place clears `place_id` of its memories in the same use case | REQ-F-PLACE-01/02/03/05, ADR-009 §4 |
 | F4.10 | `feat(memories): add songs with source union` | `SongSource` = `upload | audio_url | spotify | youtube`; Spotify/YouTube URLs parsed server-side to `provider_ref`; `https` only; upload needs a `pending` or `ready` `audio` asset of the same couple owned by the author; `note_enc`; DB `CHECK` per source | REQ-F-SONG-02/05/06/08, REQ-N-LEG-01, ADR-007 §6 |
-| F4.11 | `feat(memories): add memories with song and place links` | Exactly one of `media_id` / `external_url`; media must be `pending` or `ready` (an offline op arrives before validation ends, ADR-006 §6), of the couple, owned by the author, with `kind` = `media_kind`; song 0..1, place 0..1 via composite FKs; a `song_id`/`place_id` pointing to a tombstoned entity is rejected (stops LWW from re-linking deleted items, REQ-F-SYNC-10); edit own only; one list `memories_list_memories` (both partners, gallery order `(memory_date, id)`, cursor) serves gallery and management | REQ-F-MEM-07/08, REQ-F-SONG-07, DEC-012 |
+| F4.11 | `feat(memories): add memories with song and place links` | Exactly one of `media_id` / `external_url`; media must be `pending` or `ready` (an offline op arrives before validation ends, ADR-006 §6), of the couple, owned by the author, with `kind` = `media_kind`; song 0..1, place 0..1 via composite FKs; a `song_id`/`place_id` pointing to a tombstoned entity is rejected (stops LWW from re-linking deleted items, REQ-F-SYNC-10); edit own only; one list `memories_list_memories` (both partners, gallery order newest first, `(memory_date, id)` descending (DEC-072), cursor) serves gallery and management | REQ-F-MEM-07/08, REQ-F-SONG-07, DEC-012 |
 | F4.12 | `feat(memories): edit song–memory relation from the song side` | Same column `memory.song_id` updated from either side; `memory_ids` sets `song_id` on the author's **own** memories only (API-001 `SongInput.memory_ids`); the song detail still lists both partners' linked memories; song detail lists related memories in one query | REQ-F-SONG-03/06/07 |
 | F4.13 | `feat(identity): accept avatar media on profile update` | `update_me` accepts only a `pending` or `ready` `avatar` asset owned by the user, attached through the media facade | REQ-F-ACC-01 |
 | F4.14 | `test(memories): add matrix, cross-couple factories and gallery plan` | Matrix rows for memories/songs/places/media; cross-couple harness covers every route; gallery `EXPLAIN` uses `(couple_id, memory_date, id)` | ADR-005 §7, REQ-N-PERF-03 |
 
-**Phase integration test:** upload a photo by presigned POST → complete → worker → variants ready → memory created
-with a Spotify song and a new place → partner lists the gallery and gets signed URLs in one call → oversize upload
-refused by storage → fake JPEG rejected by the worker → quota counters exact → deleting the place unlinks the memory.
+**Phase integration test**, one half per PR (DEC-064):
+
+- Media half (first PR): upload a photo by presigned POST → `complete` → worker → variants ready → set as avatar →
+  partner reads it through signed URLs in one call → oversize upload refused by storage → fake JPEG rejected by the
+  worker → quota counters exact.
+- Memories half (second PR): memory created with a Spotify song and a new place → partner lists the gallery and gets
+  signed URLs in one call → deleting the place unlinks the memory.
 
 **Done when:** common criteria + worker image builds with ffmpeg + API image does not contain it.
 
