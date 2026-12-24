@@ -493,6 +493,7 @@ Recorded in `02-requirements/open-questions.md` with recommendations. Each block
 | OQ-017 | Change password cannot tell which session is the current one | F2.16 |
 | OQ-018 | A card created or edited with a `publish_at` already in the past | F3.3 |
 | OQ-019 | Pull `delete` for an item never visible to the partner reveals that it exists | F7.4 |
+| OQ-020 | A media deletion job that gives up after 6 attempts never runs again | F8.4 |
 
 ## Next step
 
