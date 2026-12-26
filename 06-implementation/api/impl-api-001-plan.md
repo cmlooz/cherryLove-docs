@@ -27,7 +27,7 @@ Approval states per phase: `draft` → `in_review` → `approved`. Only an appro
 | F1 | Shared kernel | **approved** with patches F1.9, F1.12 (Camilo, 2026-11-12) |
 | F2 | Identity (membership, invites, auth) | **approved** with patches F2.5, F2.8, F2.12/13, F2.15 and OQ-017 (Camilo, 2026-11-13) |
 | F3 | Cards | **approved** with patches F3.2, F3.3, F3.5, integration test, §2 upsert rule and OQ-018 (Camilo, 2026-11-13) |
-| F4 | Media + memories (songs, places) | **approved** with patches F4.8, F4.10…F4.13 (Camilo, 2026-11-13) |
+| F4 | Media + memories (songs, places) | **approved** with patches F4.8, F4.10…F4.13 (Camilo, 2026-11-13) and new step F4.9a (Camilo, 2026-12-24) |
 | F5 | Diary | **approved** with patches F5.3, F5.5 and F0.8 addendum (Camilo, 2026-11-13) |
 | F6 | Favorites + home (+ load generator) | **approved** with patches F6.3, F6.5, F6.6, F6.7 and F7.4 note (Camilo, 2026-11-13) |
 | F7 | Sync | **approved** with patches F7.1, F7.2, F7.4, F7.6, F6.5 wording and OQ-019 (Camilo, 2026-11-13) |
@@ -298,7 +298,10 @@ ADR-007, ADR-009 §4, DATA-001 §4–5.
 **Two PRs** (DEC-064, exception to DEC-023):
 
 - First PR: F4.1…F4.8, F4.13, the media rows of F4.14 and the media half of the phase test.
-- Second PR: F4.9…F4.12, the rest of F4.14 and the rest of the phase test.
+- Second PR: F4.9a, F4.9…F4.12, the rest of F4.14 and the rest of the phase test. DEC-079…DEC-087 refine its steps.
+
+F4.9a goes before F4.9: the three tables enter together, so deleting a place unlinks its memories, and
+`memory_count` is true, from the first commit of places.
 
 | ID | Commit | Test (proves) | IDs |
 |----|--------|---------------|-----|
@@ -310,6 +313,7 @@ ADR-007, ADR-009 §4, DATA-001 §4–5.
 | F4.6 | `feat(media): add video and audio validation with ffprobe` | Worker image adds Debian `ffmpeg`; MP4/MOV/MP3/M4A probed; `poster_800.webp`; fake container rejected | ADR-007 §3/§8 |
 | F4.7 | `feat(media): add signed URL batch and asset status endpoints` | `media_create_signed_urls` for N IDs in a fixed query count; other couple's IDs → not returned; `media_get_asset` shows status and rejection code; status change reaches the device per OQ-008 | ADR-007 §5, REQ-N-PERF-02, REQ-F-SYNC-10 |
 | F4.8 | `feat(media): add attach, detach, orphan cleanup and stale reservations` | `media/application/public.py` exposes `attach(media_id, owner)` / `detach(media_id)`, called by `memories` and `identity` inside their transaction; detach on entity delete or media replacement enqueues object deletion and lowers `used_bytes` for a `ready` file (DEC-066); use cases (scheduled in F8): reservation released after 1 h only if `complete` never arrived (DEC-065), asset never attached 24 h after `ready` deleted | ADR-007 §1/§4 |
+| F4.9a | `feat(memories): add place, song and memory tables` | Integration: PostgreSQL refuses a song whose columns do not match its source type, a memory with two sources or none, and an author, song or place of another couple; a hard delete of a song or place clears only the link column | REQ-N-ARC-05, REQ-F-MEM-08, DATA-001 §1/§4, DEC-078, DEC-086 |
 | F4.9 | `feat(memories): add places` | Upsert/delete/list (memory counts)/get; `description_enc`; coordinate checks; deleting a place clears `place_id` of its memories in the same use case | REQ-F-PLACE-01/02/03/05, ADR-009 §4 |
 | F4.10 | `feat(memories): add songs with source union` | `SongSource` = `upload | audio_url | spotify | youtube`; Spotify/YouTube URLs parsed server-side to `provider_ref`; `https` only; upload needs a `pending` or `ready` `audio` asset of the same couple owned by the author; `note_enc`; DB `CHECK` per source | REQ-F-SONG-02/05/06/08, REQ-N-LEG-01, ADR-007 §6 |
 | F4.11 | `feat(memories): add memories with song and place links` | Exactly one of `media_id` / `external_url`; media must be `pending` or `ready` (an offline op arrives before validation ends, ADR-006 §6), of the couple, owned by the author, with `kind` = `media_kind`; song 0..1, place 0..1 via composite FKs; a `song_id`/`place_id` pointing to a tombstoned entity is rejected (stops LWW from re-linking deleted items, REQ-F-SYNC-10); edit own only; one list `memories_list_memories` (both partners, gallery order newest first, `(memory_date, id)` descending (DEC-072), cursor) serves gallery and management | REQ-F-MEM-07/08, REQ-F-SONG-07, DEC-012 |
