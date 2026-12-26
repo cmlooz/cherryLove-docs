@@ -46,7 +46,7 @@ Control board for human approval. Nothing below `approved` is a decision.
 | ADR-016 | `04-architecture/adr-016-pinned-versions.md` | **approved** | Camilo | 2026-11-12 |
 | ADR-* | `04-architecture/` (index in README) | not_started | | |
 | LEARN-001 | `05-learning/` | not_started | | |
-| IMPL-API-001 | `06-implementation/api/impl-api-001-plan.md` | **approved** (F0…F9; OQ-002, OQ-005, OQ-010, OQ-019, OQ-020 block single steps; F0…F3 merged; F4 next, in two PRs, DEC-064) | Camilo | 2026-11-16 |
+| IMPL-API-001 | `06-implementation/api/impl-api-001-plan.md` | **approved** (F0…F9; OQ-002, OQ-005, OQ-010, OQ-019, OQ-020 block single steps; F0…F3 merged; F4 in progress, in two PRs, DEC-064) | Camilo | 2026-11-16 |
 | IMPL-CORE-001 | `06-implementation/core/plan-core.md` | **approved** | Camilo | 2026-11-13 |
 | IMPL-* | `06-implementation/` (web, mobile) | not_started | | |
 | TEST-001 | `07-testing/` | not_started | | |
@@ -55,10 +55,13 @@ Control board for human approval. Nothing below `approved` is a decision.
 
 ## Frozen decisions
 
-78 decisions approved → `00-governance/decision-log.md` (DEC-001…DEC-078).
+87 decisions approved → `00-governance/decision-log.md` (DEC-001…DEC-087).
 Requirements frozen on 2026-11-11 (DEC-035). Sessions B, C, D, E are unblocked.
 Architecture (session C) approved on 2026-11-12: C4-001, ADR-001…016, DATA-001, API-001. Sessions F, H2, R are unblocked; G and H also need B.
-DEC-064…DEC-078 (phase F4) approved on 2026-12-23. F0…F3 of IMPL-API-001 are merged; F4 is next, in two PRs (DEC-064).
+DEC-064…DEC-078 (phase F4) approved on 2026-12-23, DEC-079…DEC-087 (F4: memories, songs and places) on 2026-12-24.
+F0…F3 of IMPL-API-001 are merged. F4 ships in two PRs (DEC-064). On 2026-12-26 the first one, media and avatar, is open
+(https://github.com/cmlooz/cherrylove-api/pull/17) and waits for a Pillow release that fixes CVE-2026-137940; the second one,
+memories, songs and places, is written and tested, and opens after the first is merged.
 
 ## Repositories (session R, 2026-11-12)
 
