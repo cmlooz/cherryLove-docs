@@ -147,8 +147,8 @@ Published read-only (REQ-F-CARD-07): enforced by the domain; a trigger additiona
 
 ### `memories_place`
 `name text`, `latitude numeric(9,6) CHECK BETWEEN -90 AND 90`, `longitude numeric(9,6) CHECK BETWEEN -180 AND 180`,
-`description_enc bytea null`. `UNIQUE (couple_id, id)` (FK target). Index `(couple_id) WHERE deleted_at IS NULL`.
-List index `(couple_id, id) WHERE deleted_at IS NULL` (DEC-078).
+`description_enc bytea null`. `UNIQUE (couple_id, id)` (FK target).
+List index `(couple_id, id) WHERE deleted_at IS NULL` (DEC-078). No separate `(couple_id)` index (DEC-086).
 
 ### `memories_song`
 | Column | Type | Constraint |
@@ -181,6 +181,21 @@ the hard purge. `SET NULL (column)` with a column list needs PostgreSQL ≥ 15 (
 
 Indexes: `(couple_id, memory_date, id)` gallery order (REQ-F-MEM-01, REQ-N-PERF-03); `(couple_id, song_id)`;
 `(couple_id, place_id)`. No separate management-list index (DEC-078).
+
+### Write order of memories, songs and places (DEC-087)
+
+Every use case that writes these three tables takes its row locks in this order, sync push included:
+
+`memories_song` → `memories_place` → `memories_memory` by `id` → `media_asset` → `media_storage` → `sync_state`
+
+| Use case | What it locks |
+|----------|---------------|
+| `PUT` of a memory | The song and the place named in the request, changed or not, then the memory |
+| `PUT` of a song | The song, then the memories of `memory_ids` |
+| Delete of a song or a place | Its own row, then the memories linked to it |
+
+`deleted_at` of the song and the place is read under the lock. The composite FK does not cover this case: a soft
+delete is a plain `UPDATE`, so without the lock a memory could end linked to a place deleted at the same moment.
 
 ### `diary_note`
 `body_enc bytea not null`, `visibility text CHECK IN ('shared','only_me') default 'shared'` (DEC-014).

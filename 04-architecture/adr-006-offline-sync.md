@@ -9,6 +9,12 @@ approved_at: 2026-11-11
 > touched adds 1 to `version` and records a change. This is an exception to the rule that only the author writes
 > a record.
 
+> **Note (DEC-082, DEC-087, 2026-12-24):**
+> - DEC-082, applies §1: linking or unlinking a memory records a change of the memory only. The song and the place
+>   keep their `version`; devices compute `memory_ids` and `memory_count` from their local memories.
+> - DEC-087, applies §1 and §2: `sync_state` is the last lock of a use case. Sync push follows the write order of
+>   DATA-001 §4 for memories, songs and places.
+
 # ADR-006 — Offline sync model
 
 Implements: REQ-F-SYNC-01…10, REQ-F-CARD-08, REQ-F-FAV-04, REQ-F-NOTE-02, REQ-N-PERF-02, DEC-014, DEC-024.

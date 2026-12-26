@@ -19,6 +19,12 @@ amends: ADR-001 §1 (adds module `media`)
 > - DEC-069, refines §4: when validation cannot finish because of a failure of ours, a new validation is enqueued
 >   once a day from 24 h after `completed_at`. On day 7 the file is deleted and the quota released.
 
+> **Note (DEC-080, DEC-081, 2026-12-24):**
+> - DEC-080, refines §3: using an own rejected file in a memory or a song is 409 `media_rejected` with its
+>   `rejection_code`. Any other file that cannot be used is 400 `invalid_media`, and so is a rejected avatar.
+> - DEC-081, refines §6: closed list of the Spotify and YouTube forms the server accepts. A Spotify reference is
+>   stored as `track:<id>` or `playlist:<id>` (DEC-075); a bare Spotify ID is refused.
+
 # ADR-007 — Media storage
 
 Implements: DEC-009, DEC-010, DEC-020, REQ-N-SEC-06, REQ-N-PERF-05, REQ-F-MEM-08/09/10, REQ-F-SONG-05,
