@@ -45,7 +45,7 @@ Control board for human approval. Nothing below `approved` is a decision.
 | API-001 | `04-architecture/api-001-openapi-v1.yaml` | **approved** | Camilo | 2026-11-12 |
 | ADR-016 | `04-architecture/adr-016-pinned-versions.md` | **approved** | Camilo | 2026-11-12 |
 | ADR-* | `04-architecture/` (index in README) | not_started | | |
-| LEARN-001 | `05-learning/learning-plan.md` | **approved** | Camilo | 2026-12-29 |
+| LEARN-001 | `05-learning/learning-plan.md` | **approved** (plan, notebook guide and template) | Camilo | 2026-12-29 |
 | IMPL-API-001 | `06-implementation/api/impl-api-001-plan.md` | **approved** (F0…F9; OQ-002, OQ-005, OQ-010, OQ-019, OQ-020 block single steps; F0…F3 merged; F4 in progress, in two PRs, DEC-064) | Camilo | 2026-11-16 |
 | IMPL-CORE-001 | `06-implementation/core/plan-core.md` | **approved** | Camilo | 2026-11-13 |
 | IMPL-* | `06-implementation/` (web, mobile) | not_started | | |
