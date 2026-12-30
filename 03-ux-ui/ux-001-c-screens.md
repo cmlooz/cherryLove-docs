@@ -15,6 +15,8 @@ REQ-N-UX-02/03/04, ADR-006 §6 and §7, ADR-010 §5.
 This document lists every screen of CherryLove, what each one holds and how it behaves when something is missing.
 28 screens in the couple app and 4 custom views in the admin.
 
+Amended on 2026-12-30 with Camilo's answers to OQ-036 to OQ-042 (§15). Camilo approved the amendment that day.
+
 | Reader | Read | For |
 |--------|------|-----|
 | Approver | §2, §14, §15 | The navigation, the choices nobody had fixed and the open questions |
@@ -61,7 +63,7 @@ are one tap away in "Más" and also on the home (REQ-F-HOME-04).
 - After login or onboarding the app opens S-HOME-01.
 - The entry of the current module is marked with colour, weight and `aria-current`, not with colour alone.
 - Forms and readers show a back button and hide the bottom bar. Back returns to the screen the person came from.
-- A push about a card opens S-CARD-01 (REQ-F-NOTIF-01). The anniversary and birthday pushes open S-HOME-01.
+- A push about a card opens that card in S-CARD-02, tab "De {name}" (REQ-F-NOTIF-01, candidate DEC-114). The anniversary and birthday pushes open S-HOME-01.
 - If the person is not logged in, any link goes to S-AUTH-01 and then on to its target.
 
 ### 2.4 S-NAV-01 More menu (compact and medium only)
@@ -130,7 +132,7 @@ Each screen uses these patterns. The module tables only say what is different.
 | ST-OFF-NONE | Offline, the content was never downloaded | Notice in the place of the content | Esto no está en este dispositivo. Se verá cuando haya conexión. | This isn't on this device yet. You'll see it when you're online. |
 | ST-OFF-BLOCK | Offline, on something that only works online (ADR-006 §7) | The screen can be read; the button is disabled and the notice says why | Para esto necesitas conexión. | You need to be online for this. |
 | ST-WAIT | Own change not sent yet (REQ-F-SYNC-02) | The item appears in its place with the label "Por enviar" | Guardada en este dispositivo. Se enviará cuando haya conexión. | Saved on this device. It will send when you're online. |
-| ST-REJ | The server refused the change (REQ-F-SYNC-10) | The item goes back to what the server has, with a notice and the reason by code; it is also in S-SYNC-01. What happens to the text the person wrote: OQ-036 | No se guardó el cambio: {reason} | The change wasn't saved: {reason} |
+| ST-REJ | The server refused the change (REQ-F-SYNC-10) | The item goes back to what the server has, with a notice and the reason by code; it is also in S-SYNC-01. What the person wrote is kept in S-SYNC-01 (candidate DEC-108) | No se guardó el cambio: {reason} | The change wasn't saved: {reason} |
 | ST-GONE | 404: deleted, hidden or never existed | One text for the three cases, so nothing is revealed (ADR-005 §4), and a button to the module | Esto ya no está disponible. | This isn't available anymore. |
 | ST-LOGIN | 401 that the refresh cannot fix | S-AUTH-01 with a line above the form | Tu sesión terminó. Entra de nuevo. | Your session ended. Log in again. |
 | ST-ALONE | Only one partner has joined (DEC-018, REQ-F-AUTH-06) | One cherry and the stem that waits; "tu pareja" where the name would go | Tu espacio ya está listo. Falta que entre tu pareja. | Your space is ready. Your partner hasn't joined yet. |
@@ -149,10 +151,11 @@ reemplazó uno más reciente que hiciste en otro dispositivo." / "This change re
 | S-AUTH-01 | Entrar / Log in | REQ-F-AUTH-07, REQ-F-AUTH-09 | Logo, email, password with a show button, "Entrar", "¿Olvidaste tu contraseña?" | S-HOME-01, S-AUTH-02 |
 | S-AUTH-02 | Recuperar contraseña / Recover password | REQ-F-AUTH-08 | Email and "Enviar enlace". The answer is the same whether the account exists or not | S-AUTH-01 |
 | S-AUTH-03 | Contraseña nueva / New password | REQ-F-AUTH-08 | Opened from the email. New password (10 characters or more) with a show button. When saved, every session ends and the person logs in | S-AUTH-01 |
-| S-AUTH-04 | Crear tu cuenta / Set up your account | REQ-F-AUTH-02 to 06, REQ-F-AUTH-10 | Opened from the invitation. Email (read only), name, birth date, password and, only if the partner did not give it, the start date of the relationship | S-HOME-01, already logged in |
+| S-AUTH-04 | Crear tu cuenta / Set up your account | REQ-F-AUTH-02 to 06, REQ-F-AUTH-10 | Opened from the invitation. Email (read only), name, birth date, password and, only if the partner did not give it, the start date of the relationship. A required box to accept the privacy policy and the terms, with a link to each | S-HOME-01, already logged in |
 
 Layout: one narrow column at every width, with no navigation. The language is the one of the device (ADR-012 §3).
-Privacy policy and terms (REQ-N-LEG-02): where they are read and accepted is OQ-042.
+Privacy policy and terms (REQ-N-LEG-02): linked from S-AUTH-04 and S-ACC-01 and accepted with a required box on S-AUTH-04;
+the date is stored (candidate DEC-110). Where the two texts live is OQ-043 (UX-001-D).
 
 | State | S-AUTH-01 | S-AUTH-02 | S-AUTH-03 | S-AUTH-04 |
 |-------|-----------|-----------|-----------|-----------|
@@ -171,25 +174,25 @@ Privacy policy and terms (REQ-N-LEG-02): where they are read and accepted is OQ-
 |----|--------|-----|-------------|---------|
 | S-HOME-01 | Inicio / Home | REQ-F-HOME-01 to 04, REQ-F-AUTH-06 | Header with the two marks, "{a} y {b}" and the days counter. Entry points to every module. Timeline of what both starred: type, photo or first line, who starred it (mark and name) and when, newest star first | Each module; S-MEM-02, S-SONG-01, S-PLACE-02, S-NOTE-02 |
 | S-CARD-01 | Cereza del día / Cherry of the day | REQ-F-CARD-01 to 04, REQ-F-CARD-06 | The card: text, author, date written. If there are several, a carousel with "1 de 3", previous, next and swipe; it never moves by itself. Under it, "{name} tiene {n} cartas en camino" when n is 1 or more. "Mis cartas" and "Escribir carta" | S-CARD-02, S-CARD-03 |
-| S-CARD-02 | Mis cartas / My cards | REQ-F-CARD-03, REQ-F-CARD-05 to 08 | Own cards only, by publish date, newest first (DEC-058): first lines, date and label "Programada" or "Publicada". A tap opens the full card in a sheet (a side panel on expanded), with edit and delete only while it is scheduled | S-CARD-03 |
+| S-CARD-02 | Mis cartas / My cards | REQ-F-CARD-03, REQ-F-CARD-05 to 08 | Two tabs, by publish date, newest first (DEC-058). "Mías / Mine", the first one: own cards, with first lines, date and label "Programada" or "Publicada". "De {name} / From {name}": only the published cards of the partner, to read (candidate DEC-114). A tap opens the full card in a sheet (a side panel on expanded), with edit and delete only on an own card while it is scheduled | S-CARD-03 |
 | S-CARD-03 | Escribir carta, Editar carta / Write card, Edit card | REQ-F-CARD-05 to 08 | Text (1 to 2,000, with a counter). When: "Publicar ahora" or "Programar" with date and time in the time zone of the couple. Fixed help: "Una carta publicada ya no se puede cambiar." | S-CARD-02 |
 
 Layout on expanded: S-HOME-01 puts the header and entry points on the left and the timeline on the right. S-CARD-01 keeps one
 reading column. A card has no title and no star (REQ-F-CARD-03, REQ-F-FAV-01).
 When no card is published today, the line above the card says "Hoy no hay carta nueva. Esta es del {date}."; the date is the
 day it was written, the only one a card shows (REQ-F-CARD-03).
-The partner's cards that were published on earlier days: OQ-040.
+The partner's cards that were published on earlier days are in S-CARD-02, tab "De {name}" (candidate DEC-114).
 
 | State | S-HOME-01 | S-CARD-01 | S-CARD-02 | S-CARD-03 |
 |-------|-----------|-----------|-----------|-----------|
-| Empty | Timeline: "Lo que marquen con estrella aparece aquí." / "What you both star shows up here." | No card ever (DEC-056): "Todavía no hay cartas publicadas. La primera puede ser tuya." and "Escribir carta" | "Aún no has escrito cartas." / "You haven't written any cards yet." and "Escribir carta" | — a blank form is its normal state |
+| Empty | Timeline: "Lo que marquen con estrella aparece aquí." / "What you both star shows up here." | No card ever (DEC-056): "Todavía no hay cartas publicadas. La primera puede ser tuya." and "Escribir carta" | "Aún no has escrito cartas." / "You haven't written any cards yet." and "Escribir carta". Second tab: "Las cartas publicadas de {name} aparecen aquí." / "{name}'s published cards show up here." | — a blank form is its normal state |
 | Loading | ST-LOAD | ST-LOAD | ST-LOAD | — a new card needs no data; an edit reads the device |
 | Error | ST-ERR | ST-ERR | ST-ERR | ST-FIELD: empty or only spaces (DEC-060), too long |
 | Offline | ST-OFF-READ | ST-OFF-READ if today's card was already downloaded. If not, ST-OFF-NONE: the draw is made by the server (REQ-F-CARD-02) | ST-OFF-READ | Works (REQ-F-CARD-08), ends in ST-WAIT. "Publicar ahora" publishes when it is sent (DEC-052) |
 | Waiting to send | An own star already shows | — it only shows published cards | ST-WAIT on the card | Saves and returns to S-CARD-02 |
 | Rejected | — the star goes back to how it was | — nothing is written here | ST-REJ. Most common: the card was published before the edit arrived (`card_already_published`) | — the result is shown in S-CARD-02 |
 | No permission | ST-LOGIN. An item that is not visible is not in the timeline | ST-LOGIN | ST-LOGIN; ST-GONE from an old link | ST-GONE. A published card opens for reading, not the form |
-| One partner alone | ST-ALONE: one name in the header, one cherry and the notice. The counter works | No counter of cards on the way | The same | The same. The partner will see what is published when they join (REQ-F-AUTH-06) |
+| One partner alone | ST-ALONE: one name in the header, one cherry and the notice. The counter works | No counter of cards on the way | The second tab says "De tu pareja" / "From your partner" | The same. The partner will see what is published when they join (REQ-F-AUTH-06) |
 
 ## 7. MEM — Album
 
@@ -213,8 +216,8 @@ Album, in detail:
 | Reduced motion | Opens paused, with no petals | Candidate DEC-104 |
 | Sound | Nothing sounds before the first gesture | REQ-F-MEM-05 |
 | Spotify or YouTube song | Visible embedded player, never background audio | REQ-F-MEM-04, REQ-N-LEG-01 |
-| Song when the album moves to another photo | Not drawn: OQ-038 | — |
-| Video | Not drawn: OQ-039. Until then a video shows its still image | — |
+| Song when the album moves to another photo | A file or direct link plays to the end, and then the song of the photo on screen starts. While a Spotify or YouTube player is open, the album stays paused | Candidate DEC-111 |
+| Video | Shows its still image, like a photo, and plays only when pressed. While it plays the album waits, and goes on ~8 s after the end | Candidate DEC-112 |
 | Photos it stops at | Only the ones it can show: ready file, file on this device or link that loads | DEC-067, ADR-007 §5 |
 
 Layout on expanded: the photo takes the height of the window, never cropped, and the story opens at its side, not over it.
@@ -242,7 +245,9 @@ Delete dialog (own memory): "¿Borrar este recuerdo? {name} también dejará de 
 - A song opened from the home, the favorites or a memory loads in the player and waits for play.
 - End of a song: a file or direct link goes on to the next. If the next is Spotify or YouTube, its player is shown and waits
   (candidate DEC-105).
-- What happens to the sound when the person leaves this screen: OQ-038.
+- When the person leaves this screen, a file or direct link goes on in a small bar with the title, pause and close: over the
+  bottom bar on compact and medium, at the end of the side bar on expanded. Spotify and YouTube stop, because their player must
+  be visible (REQ-N-LEG-01, candidate DEC-111).
 - Layout on expanded: player and photos on the left, list on the right.
 
 | State | S-SONG-01 | S-SONG-02 |
@@ -317,13 +322,14 @@ Delete dialog: "¿Borrar esta nota?"; if it is shared, "{name} también dejará 
 
 | ID | Screen | REQ | What it has | Goes to |
 |----|--------|-----|-------------|---------|
-| S-ACC-01 | Mi cuenta / My account | REQ-F-ACC-01, REQ-F-ACC-02, REQ-F-ACC-04, REQ-F-ACC-06 | Photo with "Cambiar foto", name (1 to 80, can be edited), birth date (read only: "Para corregirla, escribe a quien administra la app."), partner (photo and name), language, "Cambiar contraseña", "Notificaciones", "Cerrar sesión" | S-ACC-02, S-ACC-03, S-AUTH-01 |
+| S-ACC-01 | Mi cuenta / My account | REQ-F-ACC-01, REQ-F-ACC-02, REQ-F-ACC-04, REQ-F-ACC-06 | Photo with "Cambiar foto", name (1 to 80, can be edited), birth date (read only: "Para corregirla, escribe a quien administra la app."), partner (photo and name), language, "Cambiar contraseña", "Notificaciones", links to the privacy policy and the terms, "Cerrar sesión" | S-ACC-02, S-ACC-03, S-AUTH-01 |
 | S-ACC-02 | Cambiar contraseña / Change password | REQ-F-ACC-03 | Current password and new one (10 characters or more). Help: "Se cerrará la sesión en tus otros dispositivos." This device stays in (DEC-051) | S-ACC-01 |
 | S-ACC-03 | Notificaciones / Notifications | REQ-F-ACC-05, REQ-F-NOTIF-02, REQ-F-NOTIF-04 | Three switches, on by default (ADR-013 §5): carta del día, aniversario, cumpleaños de tu pareja. Above them, whether this device can receive them | S-ACC-04 |
 | S-ACC-04 | Activar notificaciones / Turn on notifications | REQ-F-NOTIF-03, REQ-F-NOTIF-05 | A sheet that says what arrives, and that it never shows what they write, before the permission of the browser or the phone. "Activar" opens that permission | S-ACC-03 |
 
 The permission is asked only when the person presses "Activar" (REQ-F-NOTIF-03, ADR-013 §4), never when the app opens.
-Log out with changes not sent yet: OQ-037.
+Log out needs a connection and first sends what is waiting. If something cannot be sent, a dialog says how many changes would
+be lost, and staying is the main button. After it, no content stays on the device (candidate DEC-109, UX-001-D §6.3).
 
 | State | S-ACC-01 | S-ACC-02 | S-ACC-03 | S-ACC-04 |
 |-------|----------|----------|----------|----------|
@@ -340,10 +346,11 @@ Log out with changes not sent yet: OQ-037.
 
 | ID | Screen | REQ | What it has | Goes to |
 |----|--------|-----|-------------|---------|
-| S-SYNC-01 | Cambios por enviar / Changes waiting to send | REQ-F-SYNC-02, REQ-F-SYNC-07, REQ-F-SYNC-08, REQ-F-SYNC-10 | A sheet on compact, a panel on expanded, opened from the sync indicator. First the changes that were not saved, each with its reason. Then the waiting ones: type, first line, when; files show their progress | The item in its module |
+| S-SYNC-01 | Cambios por enviar / Changes waiting to send | REQ-F-SYNC-02, REQ-F-SYNC-07, REQ-F-SYNC-08, REQ-F-SYNC-10 | A sheet on compact, a panel on expanded, opened from the sync indicator. First the changes that were not saved, each with its reason and two actions: "Editar y enviar de nuevo" and "Descartar". Then the waiting ones: type, first line, when; files show their progress | The item in its module |
 
 There is no "send now" button: the app sends by itself when it is opened, when the connection returns, after each change and every
-60 s (ADR-006 §6). What a person can do with a change that was not saved: OQ-036.
+60 s (ADR-006 §6). A change that was not saved stays until the person chooses
+(candidate DEC-108, UX-001-D §6.2).
 
 | State | S-SYNC-01 |
 |-------|-----------|
@@ -366,6 +373,9 @@ Standard Django Admin look, with no CherryLove identity and no mockups. Staff se
 | S-ADM-02 | Archive couple | REQ-F-ADM-03 | admin, superadmin | What it does (accounts disabled, purge in 90 days with its date) and a confirmation that asks to type the couple's id. **Waiting for OQ-005:** the export offer |
 | S-ADM-03 | Dashboard | REQ-F-ADM-06 | all staff | Active couples, logins, items created and items visited, by week and by month |
 | S-ADM-04 | Log viewer | REQ-F-ADM-07 | all staff | Filters: type, date (required, 31 days at most, ADR-008 §6), couple, user. Table: time, actor, action, entity, `request_id` |
+
+The start date of the relationship is corrected by an admin on the standard page of the couple, as the birth date is on the
+page of the user (REQ-F-ADM-09). It has no custom view, and the app shows no edit (candidate DEC-115).
 
 **Waiting for OQ-002:** the second factor of the staff login. The login itself is the standard one of Django.
 
@@ -405,6 +415,9 @@ shuffle or repeat, sharing outside the app, storage used by the couple.
 
 Ready to copy to `02-requirements/open-questions.md`, which is outside the scope of this session.
 
+Camilo accepted the seven recommendations on 2026-12-30: OQ-036 (candidate DEC-108), OQ-037 (DEC-109), OQ-042 (DEC-110),
+OQ-038 (DEC-111), OQ-039 (DEC-112), OQ-040 (DEC-114) and OQ-041 (DEC-115). The last two still need their REQ ID.
+
 | ID | Question | Recommendation | Screens |
 |----|----------|----------------|---------|
 | OQ-036 | When the server refuses a change, the device goes back to what the server has (ADR-006 §2). Nothing says what happens to the text the person wrote: a refused new card or note would be lost. | Keep what they wrote in "Cambios por enviar" with two actions: "Editar y enviar de nuevo" and "Descartar". It stays until the person chooses. Touches core steps 6.5 and 7.5, not the contract. | S-SYNC-01, ST-REJ |
@@ -415,7 +428,7 @@ Ready to copy to `02-requirements/open-questions.md`, which is outside the scope
 | OQ-041 | A mistake in the start date of the relationship breaks the counter and the anniversary, and nobody can correct it: REQ-F-ADM-09 covers only the birth date. | An admin corrects it, as with the birth date, with a new REQ ID. The app shows no edit. | S-ACC-01, S-ADM-01 |
 | OQ-042 | REQ-N-LEG-02 asks for a privacy policy and terms, but nothing says where they are read or accepted. | Links on "Crear tu cuenta" and "Mi cuenta", and one required box on "Crear tu cuenta", with the date stored (additive contract change). The legal text needs its own review. | S-AUTH-04, S-ACC-01 |
 
-OQ-043 to OQ-045 stay free for UX-001-D and UX-001-E.
+OQ-043 is in UX-001-D §8. OQ-044 and OQ-045 stay free for UX-001-E.
 OQ-002 and OQ-005 were already open and only affect the admin views.
 
 ## 16. REQ → screen matrix
@@ -484,7 +497,7 @@ Every REQ-F of `functional.md` is here. With no screen, the row says why.
 | REQ-F-ACC-04 | S-ACC-01 |
 | REQ-F-ACC-05 | S-ACC-03 |
 | REQ-F-ACC-06 | S-ACC-01 |
-| REQ-F-NOTIF-01 | No screen: it is a push. It opens S-CARD-01. Text in UX-001-E |
+| REQ-F-NOTIF-01 | No screen: it is a push. It opens the card in S-CARD-02. Text in UX-001-E |
 | REQ-F-NOTIF-02 | No screen: they are pushes. They open S-HOME-01; switches in S-ACC-03 |
 | REQ-F-NOTIF-03 | S-ACC-04 |
 | REQ-F-NOTIF-04 | S-ACC-03 |
