@@ -20,4 +20,4 @@ test per phase.
 | `learning-plan.md` | LEARN-001: phases, tracks, lesson index, phase tests | approved |
 | `notebook-guide.md` | Notebook names, lesson structure, commit rules | approved |
 | `_template.ipynb` | Empty notebook that follows the guide | approved |
-| First notebook | L1-01, hexagonal architecture with ports | next deliverable |
+| `l1-architecture/l1-01-hexagonal-ports.ipynb` | L1-01, hexagonal architecture with ports | approved |
