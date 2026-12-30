@@ -16,7 +16,8 @@ Set how lesson notebooks are named, written and committed, so that every lesson 
 1. Copy `_template.ipynb` to the folder and name of the lesson.
 2. Write the seven sections.
 3. Check that each unsolved exercise stops at its own `assert`.
-4. Clear the outputs and commit.
+4. Show it to Camilo. Once approved, update the folder map of `README.md` and the LEARN-001 row of `STATUS.md`.
+5. Clear the outputs and commit.
 
 ## Names
 
@@ -31,13 +32,14 @@ Set how lesson notebooks are named, written and committed, so that every lesson 
 
 ## Lesson structure
 
-A notebook has no YAML front matter: its header cell does that job.
+A notebook has no YAML front matter: its header cell does that job, and the folder map of `README.md` holds its
+approval state.
 
 | # | Section | Content |
 |---|---------|---------|
 | 1 | Header | Lesson ID and title, goal, track, essential or optional, time (about 2 h), REQ/ADR IDs, official pages |
 | 2 | Before you start | What you must know |
-| 3 | From VB.NET | Comparison table |
+| 3 | From VB.NET (in L8, From Vue) | Comparison table |
 | 4 | Exercises | At most six. Each one builds on the previous one |
 | 5 | The real code | Links at a fixed commit, and what is different from the exercise |
 | 6 | When not to use it | Cases where the idea costs more than it gives |
@@ -77,6 +79,7 @@ Standard library only, unless the lesson is about a library. Functions have type
 - When an `assert` fails, Node prints the `AssertionError` and Jupyter then adds a `CalledProcessError`.
 - Node removes the types and does not check them: a wrong type runs without a warning (checked with Node 24).
   Lessons about types check them with `tsc`. The first of them, L1-04, adds and checks the exact command.
+- This mode rejects `enum` and JSX (checked with Node 24). The first React lesson, L8-01, sets the format of its cells.
 
 ## Django cells (from L2-03)
 
@@ -125,4 +128,4 @@ Put the IDs in the commit body.
 
 ## Next step
 
-Write the first notebook, L1-01.
+Write the next notebook of the lesson index, L1-02.
