@@ -3,7 +3,7 @@ id: ADR-015
 status: approved
 approved_by: Camilo
 approved_at: 2026-11-12
-amended_by: DEC-038 (§2 on GitHub Free), superseded by DEC-039 (public repos)
+amended_by: DEC-038 (§2 on GitHub Free), superseded by DEC-039 (public repos); DEC-097 (§4, public core package, 2026-12-31)
 ---
 
 > **Note (DEC-039, 2026-11-12):** repos are public for now, so §2 branch protection works on GitHub Free as
@@ -81,8 +81,8 @@ a build artifact.
 | Core tag `vX.Y.Z` | Publishes `@cmlooz/cherrylove-core` to GitHub Packages |
 | Web PR | E2E pulls the API image matching the contract version core was generated from |
 
-Consuming the private core package from web and mobile needs the package's repository access granted to those
-repos (GitHub Packages setting); session R configures it.
+Consuming the core package, which is public (DEC-097), from web and mobile needs the package's repository access granted
+to those repos (GitHub Packages setting); session R configures it.
 
 ### 5. Cost control (driver 4)
 

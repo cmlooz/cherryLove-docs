@@ -4,7 +4,7 @@ status: approved
 approved_by: Camilo
 approved_at: 2026-11-12
 verified_at: 2026-11-12
-amended_by: DEC-043 (§4, core test pins, 2026-11-13)
+amended_by: DEC-043 (§4, core test pins, 2026-11-13); DEC-096 (§2 Node.js and §4 core pins, 2026-12-31)
 ---
 
 # ADR-016 — Pinned versions
@@ -60,7 +60,7 @@ Effects on approved ADRs (no contradiction, adapters absorb them):
 | Python | **3.14.10** (`python:3.14.10-slim`) | Supported by Django 5.2; stdlib `uuid.uuid7()` exists (checked on 3.14.6) → ADR-006 §8 needs no helper. 3.15 (2026-10) is too new for the ecosystem |
 | PostgreSQL | **18.6** (`postgres:18.6-alpine`) | ≥ 15 needed for `ON DELETE SET NULL (col)` (DATA-001); 18.7 is announced but its image is not published yet → bump in plan F |
 | Redis | **8.8.4** (`redis:8.8.4-alpine`) | ADR-011 |
-| Node.js | **24.x LTS** (24.22.3) | Maintenance LTS until 2028-04-30; accepted by Expo SDK 58 (`^24.3.0`). Node 26 became LTS on 2026-10-28; adopt it after the ecosystem settles |
+| Node.js | **24.x LTS** (24.24.0, DEC-096) | Maintenance LTS until 2028-04-30; accepted by Expo SDK 58 (`^24.3.0`). Node 26 became LTS on 2026-10-28; adopt it after the ecosystem settles |
 | Mail catcher | **Mailpit v1.33.1** | REQ-N-OPS-01 |
 | Object storage (local) | **chosen by plan F spike** (DEC-037) | See below |
 
@@ -109,13 +109,15 @@ System binary in the worker image: `ffmpeg` from the base image's Debian package
 | `@vitejs/plugin-react` | 6.3.0 | web |
 | `openapi-typescript` | 7.13.0 | core (dev) |
 
-Dev only: `vitest` 5.1.0 (core, web), `@vitest/coverage-v8` 5.1.0 (core, DEC-043), `jest` 30.5.2 + `jest-expo` 58.0.14 (mobile), `@testing-library/react` 16.3.3,
-`@testing-library/react-native` 14.1.0, `fast-check` 4.10.2, `@playwright/test` 1.65.0, `@axe-core/playwright` 4.14.0,
+Dev only: `vitest` 5.1.2 (core, DEC-096) and 5.1.0 (web), `@vitest/coverage-v8` 5.1.2 (core, DEC-043, DEC-096),
+`@types/node` 24.19.5 (core, scripts and tests only, DEC-096), `jest` 30.5.2 + `jest-expo` 58.0.14 (mobile), `@testing-library/react` 16.3.3,
+`@testing-library/react-native` 14.1.0, `fast-check` 4.10.3 (DEC-096), `@playwright/test` 1.65.0, `@axe-core/playwright` 4.14.0,
 `eslint` **9.39.5**, `typescript-eslint` 8.72.2, `eslint-plugin-react` 7.37.5.
 
 Why `vite` in core (DEC-043, verified 2026-11-13 with `npm view`): `vitest` 5.1.0 declares `vite`
 `^6.4.0 || ^7.0.0 || ^8.0.0` as a **non-optional** peer, so npm installs it anyway; pinning keeps it exact.
 `@vitest/coverage-v8` 5.1.0 requires `vitest` 5.1.0 exactly and enables the ADR-014 §7 coverage gate.
+Both facts hold for 5.1.2 too (DEC-096), so the two packages always move together.
 
 ## 5. CLI tools (CI and local, not project dependencies)
 

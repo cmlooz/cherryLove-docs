@@ -160,3 +160,13 @@ Camilo approved DEC-104…DEC-107 on 2026-12-29, DEC-108…DEC-115 on 2026-12-30
 | DEC-114 | Read the partner's past cards (OQ-040) | "Mis cartas" has two tabs: "Mías" and "De {name}", the second with the partner's published cards only. The push of a card opens that card there. No contract change: the cards are already on the device through sync (ADR-006 §7). Adds REQ-F-CARD-09. |
 | DEC-115 | Correct the start date (OQ-041) | An admin corrects the start date of the relationship, as with the birth date (DEC-025). The app shows no edit. Adds REQ-F-ADM-11. |
 | DEC-116 | Copy choices | The 9 choices of UX-001-E §9 are approved: reason of a refused change, "Recuperar contraseña", field errors with no numbers, invitation and recovery emails, notice before saving a date, private notes, title of the pushes, and the word for a revoked invitation. |
+
+## 2026-12-31 — IMPL-CORE-001, phase 1 (tooling and publishing)
+
+Camilo decided these points on 2026-12-29, while the phase was planned, and approved this text on 2026-12-31.
+
+| ID | Topic | Decision |
+|----|-------|----------|
+| DEC-096 | Core pins | Node.js **24.24.0** (was 24.22.3). `cherrylove-core` dev dependencies: `vitest` and `@vitest/coverage-v8` **5.1.2** (were 5.1.0), `fast-check` **4.10.3** (was 4.10.2) and, new, `@types/node` **24.19.5**, only for the types of scripts and tests; `src/` keeps `types: []`. `vite` stays at 8.3.8. Web keeps `vitest` 5.1.0 until plan G re-verifies it (REQ-N-QA-05). Amends ADR-016 §2 and §4 and DEC-043. |
+| DEC-097 | Core license and package visibility | `cherrylove-core` is `UNLICENSED`, with no LICENSE file: anyone can read the code, and no permission to use it is granted. The package `@cmlooz/cherrylove-core` is **public** on GitHub Packages. GitHub does not let a public package become private again, so it stays public even if the repos go private later (DEC-039). Installing it still needs a token. Amends ADR-015 §4. |
+| DEC-098 | Place of the core tests | The tests of `cherrylove-core` live in `tests/`, at the root of the repo, not beside the code. The types of Vitest load `@types/node`, so a test inside `src/` would open the fence that keeps Node types out of the shared code (REQ-N-ARC-07). Only for core: web keeps its tests beside each component (ADR-002 §3). Amends ADR-002 §2. |

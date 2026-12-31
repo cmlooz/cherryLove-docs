@@ -3,6 +3,7 @@ id: ADR-002
 status: approved
 approved_by: Camilo
 approved_at: 2026-11-11
+amended_by: DEC-098 (§2, place of the core tests, 2026-12-31)
 ---
 
 # ADR-002 — Folder structure per repo
@@ -103,6 +104,9 @@ cherrylove-core/src/
 Rule: **no DOM, no React Native, no React imports in core.** Platforms plug in through ports
 (`LocalStore` = IndexedDB on web, SQLite on mobile — REQ-F-SYNC-09). Core stays testable in plain Node.
 Cost: each app writes its own thin hooks over core (accepted; they are ~1 file per feature).
+
+Tests live in `tests/`, at the root of the repo, not beside the code (DEC-098): the types of Vitest load `@types/node`,
+and `src/` must not see Node types.
 
 ## 3. `cherrylove-web` (React DOM)
 
