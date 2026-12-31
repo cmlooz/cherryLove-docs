@@ -55,11 +55,12 @@ Control board for human approval. Nothing below `approved` is a decision.
 
 ## Frozen decisions
 
-100 decisions approved → `00-governance/decision-log.md` (DEC-001…DEC-087, DEC-104…DEC-116).
+103 decisions approved → `00-governance/decision-log.md` (DEC-001…DEC-087, DEC-096…DEC-098, DEC-104…DEC-116).
 Requirements frozen on 2026-11-11 (DEC-035). Sessions B, C, D, E are unblocked.
 Architecture (session C) approved on 2026-11-12: C4-001, ADR-001…016, DATA-001, API-001. Sessions F, H2, R are unblocked; G and H also need B.
 DEC-064…DEC-078 (phase F4) approved on 2026-12-23, DEC-079…DEC-087 (F4: memories, songs and places) on 2026-12-24.
 DEC-104…DEC-116 (UX-001, session B) approved on 2026-12-29, 30 and 31.
+DEC-096…DEC-098 (IMPL-CORE-001, phase 1) approved on 2026-12-31. DEC-097 must be on `main` before the core package becomes public.
 F0…F3 of IMPL-API-001 are merged. F4 ships in two PRs (DEC-064). On 2026-12-26 the first one, media and avatar, is open
 (https://github.com/cmlooz/cherrylove-api/pull/17) and waits for a Pillow release that fixes CVE-2026-137940; the second one,
 memories, songs and places, is written and tested, and opens after the first is merged.
