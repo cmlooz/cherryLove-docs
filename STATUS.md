@@ -23,7 +23,7 @@ Control board for human approval. Nothing below `approved` is a decision.
 | REQ-DOC-001 | `02-requirements/functional.md` | **approved** (frozen) | Camilo | 2026-11-11 |
 | REQ-DOC-002 | `02-requirements/nfr.md` | **approved** (frozen) | Camilo | 2026-11-11 |
 | REQ-DOC-003 | `02-requirements/roles-actuators.md` | **approved** (frozen) | Camilo | 2026-11-11 |
-| REQ-DOC-004 | `02-requirements/open-questions.md` | **approved** (open post-freeze: OQ-002, OQ-005, OQ-010, OQ-019, OQ-020; OQ-006…009, OQ-011…018 resolved) | Camilo | 2026-11-11 |
+| REQ-DOC-004 | `02-requirements/open-questions.md` | **approved** (open post-freeze: OQ-002, OQ-005, OQ-010, OQ-019, OQ-020, OQ-043; OQ-006…009, OQ-011…018, OQ-036…042 resolved) | Camilo | 2026-11-11 |
 | UX-001 | `03-ux-ui/` | in_review (A, B, C, D, E approved; wireframes and mockups pending) | | |
 | C4-001 | `04-architecture/c4-context-containers.md` | **approved** | Camilo | 2026-11-11 |
 | ADR-001 | `04-architecture/adr-001-modular-monolith.md` | **approved** | Camilo | 2026-11-11 |
@@ -55,10 +55,11 @@ Control board for human approval. Nothing below `approved` is a decision.
 
 ## Frozen decisions
 
-87 decisions approved → `00-governance/decision-log.md` (DEC-001…DEC-087).
+100 decisions approved → `00-governance/decision-log.md` (DEC-001…DEC-087, DEC-104…DEC-116).
 Requirements frozen on 2026-11-11 (DEC-035). Sessions B, C, D, E are unblocked.
 Architecture (session C) approved on 2026-11-12: C4-001, ADR-001…016, DATA-001, API-001. Sessions F, H2, R are unblocked; G and H also need B.
 DEC-064…DEC-078 (phase F4) approved on 2026-12-23, DEC-079…DEC-087 (F4: memories, songs and places) on 2026-12-24.
+DEC-104…DEC-116 (UX-001, session B) approved on 2026-12-29, 30 and 31.
 F0…F3 of IMPL-API-001 are merged. F4 ships in two PRs (DEC-064). On 2026-12-26 the first one, media and avatar, is open
 (https://github.com/cmlooz/cherrylove-api/pull/17) and waits for a Pillow release that fixes CVE-2026-137940; the second one,
 memories, songs and places, is written and tested, and opens after the first is merged.

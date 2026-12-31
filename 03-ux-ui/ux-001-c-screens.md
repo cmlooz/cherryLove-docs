@@ -459,6 +459,7 @@ Every REQ-F of `functional.md` is here. With no screen, the row says why.
 | REQ-F-CARD-06 | S-CARD-01 (counter), S-CARD-02, S-CARD-03 |
 | REQ-F-CARD-07 | S-CARD-02, S-CARD-03 |
 | REQ-F-CARD-08 | S-CARD-02, S-CARD-03 |
+| REQ-F-CARD-09 | S-CARD-02 |
 | REQ-F-MEM-01 | S-MEM-01 |
 | REQ-F-MEM-02 | S-MEM-01 |
 | REQ-F-MEM-03 | S-MEM-01 |
@@ -522,6 +523,7 @@ Every REQ-F of `functional.md` is here. With no screen, the row says why.
 | REQ-F-ADM-08 | No custom view: Django groups. Its effect is the "Who" column of §13 |
 | REQ-F-ADM-09 | No custom view: standard Django Admin page of the user |
 | REQ-F-ADM-10 | No screen: it is the API |
+| REQ-F-ADM-11 | No custom view: standard Django Admin page of the couple |
 | REQ-F-LOG-01 | No screen of its own: events are recorded by the API. They are read in S-ADM-04 |
 | REQ-F-LOG-02 | S-ADM-04 (columns) |
 | REQ-F-LOG-03 | No screen: storage rule |

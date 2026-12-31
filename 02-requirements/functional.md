@@ -60,6 +60,7 @@ one by one on 2026-11-09 and are logged in `00-governance/decision-log.md` (DEC-
 | REQ-F-CARD-06 | `publish_at` scheduling. The partner sees only a **counter** of pending cards (no content, no dates). | you, DEC-007 |
 | REQ-F-CARD-07 | A card is editable/deletable only while scheduled; **once published it is read-only**. | DEC-024 |
 | REQ-F-CARD-08 | Create/edit offline (see SYNC). | you |
+| REQ-F-CARD-09 | **My cards screen:** each partner can also read the other's **published** cards, newest first. The push of a new card (REQ-F-NOTIF-01) opens that card there. | DEC-114 |
 
 ## MEM — Interactive memory album (2 screens)
 
@@ -168,6 +169,7 @@ one by one on 2026-11-09 and are logged in `00-governance/decision-log.md` (DEC-
 | REQ-F-ADM-08 | Staff roles `superadmin`, `admin`, `support` (read-only) per `roles-actuators.md`. | DEC-016 |
 | REQ-F-ADM-09 | Admin can correct a user's birth date. | DEC-025 |
 | REQ-F-ADM-10 | The API exposes CRUD for every couple-app module. | you |
+| REQ-F-ADM-11 | Admin can correct the start date of the relationship. | DEC-115 |
 
 ## LOG — Audit
 
