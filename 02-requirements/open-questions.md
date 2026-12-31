@@ -22,6 +22,7 @@ None.
 | OQ-010 | Yearly reminders (REQ-F-NOTIF-02, DEC-036) for a relationship start or birth date on 29 February have no date in non-leap years. (raised by IMPL-API-001 F8.9) | Send on 28 February in non-leap years. |
 | OQ-019 | ADR-006 §4 sends a pull `{op: delete, id}` for anything that exists but is invisible to the actor. For a partner's `only_me` note (or scheduled card) that was **never** visible to them, that bare delete reveals an ID they never had — and when it was written — against ADR-005 §4 / DEC-014 ("the partner must not learn it exists"). (raised by IMPL-API-001 F7.4) | Amend ADR-006 §4: add `ever_visible_to_partner` to `sync_entity_index`; an invisible entity that was never visible to the partner is skipped, one that was visible before is sent as `delete`. Alternative: keep §4 and accept the existence/timing leak. |
 | OQ-020 | A job that deletes stored media (`media.delete_quarantine`, `media.delete_objects`) gives up after 6 attempts, about 5.5 hours (ADR-013 §2). It is marked `failed`, with a `job.failed` audit event, and never runs again: its idempotency key was already used. If the object storage is down for longer than that, the objects stay there, although the row says `deleted` or `rejected` or is gone. (raised by the review of IMPL-API-001 F4) | Add a daily job in F8.4 that queues the failed `media.delete_*` jobs again with a dated key. F4 does not change. |
+| OQ-043 | The box and the links of DEC-110 need a target, and nothing says where the policy and the terms live or who writes them. (raised by UX-001-D §8) | Two public pages of the web app, in es and en, that can be read with no session; mobile opens them in the browser. Camilo provides the text, reviewed apart, before the first real couple is invited. |
 
 ## Resolved open questions
 
@@ -42,6 +43,13 @@ None.
 | OQ-016 | DEC-046 | Plan F adds an additive `FieldErrorCode` enum to the contract (F0.8); core checks `validation.<code>` in es and en (raised as OQ-H2-6 by IMPL-CORE-001, 2026-11-13). |
 | OQ-017 | DEC-051 | `sid` claim (refresh family id) in the access token; password change keeps that family and revokes the rest (2026-11-25). |
 | OQ-018 | DEC-052 | A `publish_at` in the past is allowed on create and on edit; the card is published at once through the publish code path (2026-12-21). |
+| OQ-036 | DEC-108 | The device goes back to what the server has; what the person wrote is kept in "Cambios por enviar" until they edit and send it again or discard it (raised by UX-001-C §15, 2026-12-30). |
+| OQ-037 | DEC-109 | Log out needs a connection and sends what is waiting first; after it, no content stays on the device. If the session ends by itself, the changes stay for the same person and are deleted if someone else logs in (raised by UX-001-C §15, 2026-12-30). |
+| OQ-038 | DEC-111 | The album never cuts a file or direct link, and stays paused while a Spotify or YouTube player is open. Outside "Nuestras canciones", only a file or direct link goes on, in a small bar (raised by UX-001-C §15, 2026-12-30). |
+| OQ-039 | DEC-112 | A video shows its still image and plays only when pressed; the album waits and goes on ~8 s after the end (raised by UX-001-C §15, 2026-12-30). |
+| OQ-040 | DEC-114, REQ-F-CARD-09 | "Mis cartas" has two tabs, the second with the partner's published cards; the push of a card opens it there (raised by UX-001-C §15, 2026-12-30). |
+| OQ-041 | DEC-115, REQ-F-ADM-11 | An admin corrects the start date of the relationship; the app shows no edit (raised by UX-001-C §15, 2026-12-30). |
+| OQ-042 | DEC-110 | Links on "Crear tu cuenta" and "Mi cuenta", and one required box on "Crear tu cuenta" with the date of acceptance stored; where the text lives is OQ-043 (raised by UX-001-C §15, 2026-12-30). |
 
 ## Resolved v0 questions
 
